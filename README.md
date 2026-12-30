@@ -1,8 +1,8 @@
 # Daniel Collison: personal site
 
 The source of [danielcollison.dev](https://danielcollison.dev), my personal site. The home page introduces me:
-what I'm good at, how I work and my background. The [work page](https://danielcollison.dev/work/) shows four
-projects, each demonstrated with its own data rather than screenshots:
+my latest client work, what I'm good at, how I work and my background. The
+[work page](https://danielcollison.dev/work/) shows five projects, each demonstrated with its own data:
 
 - **Tape Reader:** the OCR band reading one real day of a livestream's alert feed under the pipeline's
   own filter rules, and a calendar of every day the pipeline read.
@@ -11,6 +11,10 @@ projects, each demonstrated with its own data rather than screenshots:
   runs in the visitor's browser.
 - **Parity:** the live bot's recorded event log for one session, replayed as mission control, and the
   incident that changed how it settles exits.
+- **CARISM:** a client project, which turned a research scientist's Excel model of adult social care in
+  England into a website that policy makers can use. The page plays a tour of the real site, and the
+  [case study](https://danielcollison.dev/carism/) goes through it in full. Its code is private, so it isn't
+  in this repository.
 - **Lumina:** the face analysis behind the makeup app, and the app itself, running live at
   [danielcollison.dev/lumina](https://danielcollison.dev/lumina/).
 
@@ -21,6 +25,10 @@ Plain HTML, CSS and JavaScript: no framework, no build step, no tracking.
 - **The work page's hero** is a hand-written WebGL renderer. Forty-six stocks from one recorded premarket session
   are drawn as ridgelines, with line widths computed in screen space, trading volume as height and new
   highs of day in orange. Hovering picks the front-most ridge under the cursor.
+- **The CARISM case study** opens with the client's site tilted back like a model on a table, and the bars of
+  one of its charts standing up off the page. It is done with CSS transforms, and the bars are cut from the same
+  picture as the page, so they fold back into place as you scroll. The tour that follows is a camera and a
+  cursor moving over pictures of the real site.
 - **Every other figure** is drawn on canvas from JSON in `site/data/`, which `tools/build_data.py`
   extracts from the projects' own outputs: the bot's session recordings, the backtester's runs and IBKR
   caches, the OCR pipeline's daily results, and Lumina's cached face landmarks.
@@ -38,12 +46,15 @@ node tools/serve.mjs     # http://localhost:8080
 
 ```
 site/
-  index.html          the home page: about me, skills, how I work, background
-  work/index.html     the work page: the four projects, demonstrated
-  assets/css/         about.css for the home page; site.css for the work page (its Lumina section re-themes itself)
-  assets/js/          main.js, hero.js (WebGL), tape.js, hindsight.js, parity.js, lumina.js, util.js
+  index.html          the home page: about me, latest client work, skills, how I work, background
+  work/index.html     the work page: the five projects, demonstrated
+  carism/index.html   the CARISM case study
+  assets/css/         about.css for the home page; site.css for the work page (its Lumina section re-themes itself);
+                      carism*.css for the case study and the tour
+  assets/js/          main.js, hero.js (WebGL), tape.js, hindsight.js, parity.js, lumina.js, util.js;
+                      carism*.js and carism/ for the case study and the tour
   assets/fonts/       self-hosted fonts
-  data/               the JSON every figure is drawn from
+  data/               the JSON the canvas figures are drawn from
   lumina/             the Lumina app
 tools/
   build_data.py       extracts site/data/ from the projects
