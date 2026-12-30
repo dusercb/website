@@ -6,16 +6,19 @@
 .handover h2, .panel h3 { font-family: var(--f-display); text-transform: uppercase; }
 .handover__head { position: absolute; z-index: 2; left: var(--side); right: var(--side); top: calc(var(--nav-h) + clamp(14px, 3.4vh, 40px)); pointer-events: none; container-type: inline-size; }
 .handover h2 { margin: 0; font-weight: 840; font-size: 8.35cqw; line-height: 0.86; font-stretch: 112%; letter-spacing: -0.03em; white-space: nowrap; }
-.handover__head p { margin: clamp(8px, 1.6vh, 16px) 0 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: var(--type-2); }
+.handover__head p { margin: clamp(8px, 1.6vh, 16px) 0 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: var(--type-2); text-wrap: balance; }
 .panels { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 640px; max-height: 1100px; margin: 0; padding: 0 calc(var(--side) - clamp(14px, 1.6vw, 26px)); list-style: none; }
+/* the drawings get the room between the line above them and the words below, and sit in the middle of it: in a low, wide window that
+   is less than usual. --above is where the line ends, --below is how tall the words are, and --foot is the space under them */
+.panels { --above: calc(var(--nav-h) + clamp(14px, 3.4vh, 40px) + (100vw - 2 * var(--side)) * 0.0718 + clamp(8px, 1.6vh, 16px) + clamp(17px, 1.35vw, 21px) * 1.45); --foot: clamp(16px, 11vh - 50px, 60px); --below: calc(var(--foot) + clamp(22px, 2.05vw, 36px) * 1.88 + 10px + clamp(15px, 1.12vw, 18px) * 4.35); }
 .panel { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s var(--ease), opacity 0.4s; }
 @media (hover: hover) { .panel:hover { flex-grow: 1.3; } .panels:hover .panel:not(:hover) { opacity: 0.45; } }
-.panel__set { position: absolute; left: 0; right: 0; top: 28%; bottom: 27%; }
+.panel__set { position: absolute; left: 0; right: 0; top: calc(var(--above) + 14px); bottom: calc(var(--below) + 14px); }
 .panel__set > * { inset: auto; left: 50%; top: 50%; width: 340px; height: 290px; margin: -145px 0 0 -170px; }
 .panel__set .film__browser { position: absolute; border-radius: 14px; }
 .panel__set .film__browser ~ .sheet { box-shadow: none; } /* in a stack, only the front one casts a shadow */
 .panel__set .film__browser img { display: block; width: 150%; max-width: none; height: auto; }
-.panel__words { position: absolute; left: clamp(14px, 1.6vw, 26px); bottom: clamp(24px, 6vh, 60px); width: 19.4vw; max-width: 330px; }
+.panel__words { position: absolute; left: clamp(14px, 1.6vw, 26px); bottom: var(--foot); width: 19.4vw; max-width: 330px; }
 .panel h3 { margin: 0 0 10px; font-weight: 820; font-size: clamp(22px, 2.05vw, 36px); line-height: 0.94; font-stretch: 100%; letter-spacing: -0.025em; text-wrap: balance; }
 @media (min-width: 901px) { .panel h3 { max-width: 8.2em; } } /* two lines each, so that they start level */
 .panel__words p { margin: 0; min-height: 4.35em; font-size: clamp(15px, 1.12vw, 18px); line-height: 1.45; color: var(--type-2); text-wrap: pretty; }
