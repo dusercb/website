@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Latest client work on the home page. Builds on about.css and carism-reel.css.
+   ========================================================================== */
+.client .a-section__intro b { color: var(--ink); }
+.client__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; margin-top: clamp(24px, 2.8vw, 38px); }
+.client__foot p { margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.client__foot .client__go { display: flex; flex-wrap: wrap; gap: 10px; max-width: none; }
+
+@media (max-width: 900px) { .client__foot { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .client__foot .btn { flex: 1 1 100%; justify-content: center; } }
