@@ -1,4 +1,4 @@
-// 04 Lumina: what the app sees (its own cached landmarks for the sample photo,
+// 05 Lumina: what the app sees (its own cached landmarks for the sample photo,
 // the canonical face mesh's triangles, and the region lists from its face.js),
 // a magnifier, the real app booted inside the phone, and the tools index.
 import { $, $$, clamp, easeOut, fetchJSON, loop, onResize, reducedMotion, watch } from './util.js';

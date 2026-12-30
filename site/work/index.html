@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work · Daniel Collison</title>
-<meta name="description" content="Software developer. A computer-vision pipeline, a tick-accurate backtester, a live trading bot held to decision parity, and an on-device makeup and retouching app, each shown with its own real data.">
+<meta name="description" content="Freelance software developer. A computer-vision pipeline, a tick-accurate backtester, a live trading bot held to decision parity, a client's social care model turned into a website policy makers can use, and an on-device makeup and retouching app, each shown with its own real data.">
 <meta name="theme-color" content="#07080a">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://danielcollison.dev/work/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielcollison.dev/work/">
 <meta property="og:title" content="Work · Daniel Collison">
-<meta property="og:description" content="Software people can trust: trading systems that show their working, and a portrait studio that runs on your phone's GPU.">
+<meta property="og:description" content="Software people can trust: trading systems that show their working, a policy model checked value by value against the original, and a portrait studio that runs on your phone's GPU.">
 <meta property="og:image" content="https://danielcollison.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,8 +21,11 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="stylesheet" href="/assets/css/carism-film.css">
+<link rel="stylesheet" href="/assets/css/carism-reel.css">
+<link rel="stylesheet" href="/assets/css/carism-work.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Daniel Collison","jobTitle":"Software Developer","url":"https://danielcollison.dev/","sameAs":["https://www.linkedin.com/in/daniel-collison-0a0483451/","https://github.com/dusercb"]}
+{"@context":"https://schema.org","@type":"Person","name":"Daniel Collison","jobTitle":"Freelance Software Developer","url":"https://danielcollison.dev/","sameAs":["https://www.linkedin.com/in/daniel-collison-0a0483451/","https://github.com/dusercb"]}
 </script>
 </head>
 <body>
@@ -36,7 +39,8 @@
     <a href="#tape" data-nav="tape"><b>01</b>Tape Reader</a>
     <a href="#hindsight" data-nav="hindsight"><b>02</b>Hindsight</a>
     <a href="#parity" data-nav="parity"><b>03</b>Parity</a>
-    <a href="#lumina" data-nav="lumina"><b>04</b>Lumina</a>
+    <a href="#carism" data-nav="carism"><b>04</b>CARISM</a>
+    <a href="#lumina" data-nav="lumina"><b>05</b>Lumina</a>
     <a href="#contact" data-nav="contact">Contact</a>
   </nav>
   <a class="nav__about" href="/">About</a>
@@ -51,7 +55,7 @@
   <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__inner wrap">
-    <p class="kicker hero__kicker"><span class="dot"></span>Software developer · systems · graphics · markets</p>
+    <p class="kicker hero__kicker"><span class="dot"></span>Freelance software developer · systems · graphics · markets</p>
     <h1 class="hero__name" id="heroName" aria-label="Daniel Collison"><span class="line">Daniel</span><span class="line">Collison</span></h1>
     <p class="hero__lede">I love to build software people can <em>trust</em>: trading systems that show their working, and image pipelines that run on the GPU in your hand.</p>
     <div class="hero__cta">
@@ -70,11 +74,11 @@
 <!-- ============================================================ NUMBERS -->
 <section class="numbers wrap" id="numbers" aria-label="By the numbers">
   <dl class="numbers__grid">
-    <div class="num"><dd data-count="40136">40,136</dd><dt>lines of code across the four projects</dt></div>
-    <div class="num"><dd data-count="514">514</dd><dt>automated tests</dt></div>
+    <div class="num"><dd data-count="49582">49,582</dd><dt>lines of code across the five projects</dt></div>
+    <div class="num"><dd data-count="620">620</dd><dt>automated tests</dt></div>
     <div class="num"><dd data-count="1939565">1,939,565</dd><dt>video frames read by OCR</dt></div>
     <div class="num"><dd data-count="33973">33,973</dd><dt>premarket setups replayed per sweep</dt></div>
-    <div class="num"><dd data-count="35">35</dd><dt>live sessions recorded, event by event</dt></div>
+    <div class="num"><dd data-count="90835">90,835</dd><dt>model results checked against Excel for a client</dt></div>
     <div class="num"><dd data-count="0">0</dd><dt>bytes of your photo uploaded</dt></div>
   </dl>
 </section>
@@ -377,18 +381,84 @@
   </div>
 </section>
 
-<!-- ============================================================ 04 LUMINA -->
+<!-- ============================================================ 04 CARISM, CLIENT WORK -->
+<section class="project client" id="carism" aria-labelledby="carismTitle" data-module="carism-work">
+  <div class="wrap">
+    <header class="phead">
+      <p class="phead__index">04</p>
+      <div>
+        <p class="kicker client__kicker">Client project · 2026</p>
+        <h2 class="phead__title" id="carismTitle" data-decode>CARISM</h2>
+        <p class="phead__sub">A research model of social care, now a website policy makers can use.</p>
+      </div>
+      <ul class="phead__meta">
+        <li><span>For</span>A university research scientist, UK</li>
+        <li><span>Built with</span>Python · Streamlit · Plotly · pandas · Docker</li>
+      </ul>
+    </header>
+
+    <p class="demo__cap"><span class="fig">FIG. 4.1</span> A tour of the real site, in seven scenes.</p>
+    <figure class="reel">
+      <div class="reel__words">
+        <p class="reel__n" data-n>1 / 7</p>
+        <p class="reel__say" data-say>Start with a question.</p>
+        <div class="reel__bar">
+          <button class="reel__pause" type="button" data-pause aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button>
+          <div class="reel__shots" role="group" aria-label="Scenes">
+            <button type="button" aria-label="Start with a question" aria-current="true"><i></i></button>
+            <button type="button" aria-label="Pick a reform"><i></i></button>
+            <button type="button" aria-label="Change the rules"><i></i></button>
+            <button type="button" aria-label="See the cost"><i></i></button>
+            <button type="button" aria-label="Set them side by side"><i></i></button>
+            <button type="button" aria-label="Day or night"><i></i></button>
+            <button type="button" aria-label="Take it with you"><i></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="reel__set">
+        <div class="film__browser">
+          <div class="film__bar"><i></i><i></i><i></i><span>carism.streamlit.app</span></div>
+          <div class="film__screen">
+            <img data-shot src="/assets/img/carism/home.webp" width="1632" height="1020" alt="The home page of the CARISM site." loading="lazy" decoding="async">
+            <img data-shot src="/assets/img/carism/cards.webp" width="1632" height="1020" alt="Four ready-made scenarios as cards." loading="lazy" decoding="async">
+            <img data-shot src="/assets/img/carism/explore-c.webp" width="1632" height="1020" alt="The policy choices beside the headline figures." loading="lazy" decoding="async">
+            <img data-shot src="/assets/img/carism/spending.webp" width="1632" height="1020" alt="A stacked bar chart of public spending on care." loading="lazy" decoding="async">
+            <img data-shot src="/assets/img/carism/compare-charts.webp" width="1632" height="1020" alt="Two charts comparing scenarios A, B and C." loading="lazy" decoding="async">
+            <img data-shot src="/assets/img/carism/compare-dark.webp" width="1632" height="1020" alt="The same charts in the dark theme." loading="lazy" decoding="async">
+            <img data-shot src="/assets/img/carism/table.webp" width="1632" height="1020" alt="Tables with buttons to download them as Excel files." loading="lazy" decoding="async">
+            <b class="film__ring" data-ring aria-hidden="true"></b>
+            <svg class="film__cursor" data-cursor viewBox="0 0 24 30" aria-hidden="true"><path d="M2 1.5v22l5.6-5.2 3.7 8.9 4.6-1.9-3.7-8.7h7.7z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="client__more prose">
+      <p class="lead">A research scientist had built this model in an Excel workbook. It could price a reform of adult social care, if you knew which cells to change.</p>
+      <div>
+        <p>I rebuilt it in Python, one formula at a time, and put a website on top. Policy makers choose who pays, what care workers earn and how many people take up help, and see the result for any year from 2025 to 2040.</p>
+        <p>To check it, I compared 90,835 of its results with Excel's own, and the two agree.</p>
+        <p class="client__go">
+          <a class="btn btn--hot" href="/carism/">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+          <a class="btn" href="https://carism.streamlit.app" target="_blank" rel="noopener">Open the live site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg></a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 LUMINA -->
 <section class="project project--studio" id="lumina" aria-labelledby="luminaTitle" data-module="lumina">
   <div class="relight" id="relight" aria-hidden="true">
     <div class="relight__stage">
       <div class="relight__light"></div>
       <p class="relight__word">Lumina</p>
-      <p class="relight__hint">04 · the page relights itself</p>
+      <p class="relight__hint">05 · the page relights itself</p>
     </div>
   </div>
   <div class="wrap">
     <header class="phead">
-      <p class="phead__index">04</p>
+      <p class="phead__index">05</p>
       <div>
         <h2 class="phead__title phead__title--lumina" id="luminaTitle">Lumina</h2>
         <p class="phead__sub">A makeup and retouching app that runs entirely on your phone. Your photo never leaves it.</p>
@@ -404,7 +474,7 @@
         <p>Lumina finds a face as 478 landmarks with depth, turns them into soft region masks through the canonical face mesh, and runs every effect as a GPU shader. Nothing is generated and nothing is uploaded. It's feature-matched against the leading commercial beauty apps, and only the tools that would need a server are left out.</p>
       </div>
       <figure class="demo demo--face">
-        <figcaption class="demo__cap"><span class="fig">FIG. 4.1</span> What Lumina sees: its real cached landmarks for the sample photo, its canonical mesh, and its own region definitions. <span class="hint">Hover the photo to magnify.</span></figcaption>
+        <figcaption class="demo__cap"><span class="fig">FIG. 5.1</span> What Lumina sees: its real cached landmarks for the sample photo, its canonical mesh, and its own region definitions. <span class="hint">Hover the photo to magnify.</span></figcaption>
         <div class="face" id="face">
           <img src="/assets/img/lumina-sample.jpg" alt="Sample portrait: a smiling woman in a pink top (CC0, Joshua McKnight via Wikimedia Commons)." width="999" height="1600" decoding="async" loading="lazy">
           <canvas id="faceCanvas" aria-hidden="true"></canvas>
@@ -474,7 +544,7 @@
     <div class="contact__grid">
       <div class="prose">
         <p class="lead">I'm Daniel, a software developer. I enjoy careful, detailed work and seeing a project through, from the first idea to something that runs reliably.</p>
-        <p>The four projects above cover computer vision, quantitative research, real-time systems and GPU graphics. If you think I could help with something you're working on, I'd be glad to hear from you.</p>
+        <p>The five projects above cover computer vision, quantitative research, real-time systems, policy modelling and GPU graphics. If you think I could help with something you're working on, I'd be glad to hear from you.</p>
         <p><a class="link" href="/">More about me and how I work →</a></p>
       </div>
       <ul class="contact__links">

@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Client work on /work/: CARISM. Builds on site.css and carism-reel.css.
+   ========================================================================== */
+.client { --ink-3: #85827a; }
+.client .phead { margin-bottom: clamp(36px, 4.4vw, 68px); }
+.client .phead__index, .client .phead__meta { margin-top: 0; }
+.client__kicker { margin: 1px 0 clamp(14px, 1.5vw, 22px); color: var(--hot); }
+.client .demo__cap { margin: 0 0 14px; }
+.client__more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 80px); margin-top: clamp(36px, 4.6vw, 72px); }
+.prose .client__go { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+
+@media (max-width: 900px) { .client__more { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .client .phead { row-gap: 6px; } .client .phead__meta { margin-top: 18px; } }
+@media (max-width: 420px) { .client__go .btn { flex: 1 1 100%; justify-content: center; } }

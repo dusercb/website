@@ -1,0 +1,41 @@
+/* ==========================================================================
+   The film as a card that plays by itself. Its headline and the lean of the
+   window change with every scene. Builds on carism-film.css.
+   ========================================================================== */
+.reel { position: relative; display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: clamp(20px, 3vw, 48px); margin: 0; padding: clamp(24px, 3.4vw, 56px); padding-right: 0; border-radius: clamp(16px, 1.7vw, 26px); overflow: hidden; background: rgb(24, 44, 150); color: #fff; }
+.reel__words { display: flex; flex-direction: column; min-width: 0; }
+.reel__n { margin: 0; font: 500 12.5px/1 var(--f-mono); color: rgba(255, 255, 255, 0.8); }
+.reel__say { margin: auto 0; padding: 26px 0; font: 820 clamp(32px, 4.1vw, 74px)/0.88 var(--f-display); font-stretch: 106%; letter-spacing: -0.03em; text-transform: uppercase; text-wrap: balance; }
+.reel__say.is-new { animation: reel-say 0.6s var(--ease); }
+@keyframes reel-say { from { opacity: 0; transform: translateY(22px); } }
+.reel__bar { display: grid; grid-template-columns: 42px minmax(0, 260px); justify-content: start; gap: 16px; align-items: center; }
+.reel__pause { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: background 0.2s; }
+.reel__pause:hover { background: rgba(255, 255, 255, 0.16); }
+.reel__pause[hidden] { display: none; }
+.reel__pause[hidden] + .reel__shots { grid-column: 1 / -1; }
+.reel__pause svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.reel__pause .i-play { display: none; fill: currentColor; stroke: none; }
+.reel__pause.is-paused .i-play { display: block; }
+.reel__pause.is-paused .i-pause { display: none; }
+.reel__shots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.reel__shots button { height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.reel__shots i { display: block; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--p, 0%), rgba(255, 255, 255, 0.36) var(--p, 0%)); transition: transform 0.2s; }
+.reel__shots button:hover i { transform: scaleY(1.9); }
+.reel :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.reel__set { margin: clamp(0px, 1vw, 14px) clamp(-40px, -2.4vw, -14px) clamp(0px, 1vw, 14px) 0; perspective: 1500px; }
+.reel .film__browser { transform: rotateX(4deg) rotateY(-11deg); transform-origin: 40% 50%; transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1); }
+
+@media (max-width: 900px) {
+  .reel { grid-template-columns: minmax(0, 1fr); padding-right: clamp(24px, 3.4vw, 56px); gap: 0; }
+  .reel__set { order: -1; margin: 0 0 24px; }
+  .reel .film__screen { aspect-ratio: 1 / 1; }
+  .reel .film__bar { height: 32px; font-size: 11px; }
+  /* two lines are kept for the headline, so nothing below it moves as it changes */
+  .reel__say { margin: 0; padding: 12px 0 18px; min-height: calc(1.76em + 30px); font-size: clamp(29px, 8.6vw, 60px); }
+  .reel__bar { grid-template-columns: 42px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel .film__browser { transition: none; }
+  .reel__say.is-new { animation: none; }
+}
+@media (scripting: none) { .reel__bar { display: none; } .reel .film__screen img { width: 100%; } }
