@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/css/carism-handover.css">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="modulepreload" href="/assets/js/util.js">
+<link rel="modulepreload" href="/assets/js/upwork.js">
 <link rel="modulepreload" href="/assets/js/carism/tour.js">
 <link rel="modulepreload" href="/assets/js/carism/film.js">
 <link rel="modulepreload" href="/assets/js/carism/live.js">
@@ -41,7 +42,11 @@
 <a class="skip" href="#film">Skip to the tour</a>
 
 <header class="nav cnav" id="nav">
-  <a class="nav__mark" href="#top" aria-label="DC, Daniel Collison: back to the top"><span>DC</span><i></i></a>
+  <a class="nav__mark" href="/" aria-label="DC, Daniel Collison: home"><span>DC</span><i></i></a>
+  <nav class="cnav__site" aria-label="Main">
+    <a href="/">About</a>
+    <a href="/work/">Work</a>
+  </nav>
   <nav class="nav__links" aria-label="Sections">
     <a href="#film" data-nav="film">The tour</a>
     <a href="#handover" data-nav="handover">The handover</a>
@@ -139,7 +144,7 @@
 </main>
 
 <footer class="cfoot">
-  <p>Designed and built by Daniel Collison, freelance software developer.</p>
+  <p>Designed and built by <a href="/">Daniel Collison</a>, freelance software developer.</p>
   <p>Made with Python, Streamlit, Plotly, pandas, openpyxl, pytest, Docker and GitHub Actions. The model, its data and its findings are the client's research, and the code is private. The figures come from the live site, except in the pictures of the handover, which are illustrations. Fonts under the SIL Open Font License.</p>
 </footer>
 <script type="module" src="/assets/js/carism.js"></script>

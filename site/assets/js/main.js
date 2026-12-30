@@ -2,6 +2,7 @@
 // name, counters, heading decodes, lazy section modules, the pipeline flow, the
 // relight transition into Lumina, and the command palette.
 import { $, $$, clamp, decode, easeInOut, fetchJSON, fitCanvas, fmt, loop, odometer, onResize, reducedMotion, toast, watch } from './util.js';
+import { stay } from './upwork.js'; // before anything else here: it takes the email address out for people from Upwork
 
 const root = document.documentElement;
 try { if (localStorage.getItem('motion') === 'off') root.classList.add('motion-off'); } catch { /* storage blocked */ }
@@ -209,17 +210,17 @@ const COMMANDS = [
   { t: '04 · CARISM', k: 'nav', run: go('carism') },
   { t: '05 · Lumina', k: 'nav', run: go('lumina') },
   { t: 'Contact', k: 'nav', run: go('contact') },
-  { t: 'About me and how I work', k: 'open', run: () => { close(); location.href = '/'; } },
-  { t: 'Read the CARISM case study', k: 'open', run: () => { close(); location.href = '/carism/'; } },
+  { t: 'About me and how I work', k: 'open', run: () => { close(); location.href = stay('/'); } },
+  { t: 'Read the CARISM case study', k: 'open', run: () => { close(); location.href = stay('/carism/'); } },
   { t: 'Open CARISM, the live site', k: 'open', run: () => { close(); window.open('https://carism.streamlit.app', '_blank', 'noopener'); } },
   { t: 'Open Lumina, the live app', k: 'open', run: () => { close(); window.open('/lumina/', '_blank', 'noopener'); } },
   { t: 'Replay the FLYX trade', k: 'demo', run: () => { go('hindsight')(); setTimeout(() => dispatchEvent(new CustomEvent('trade:replay')), 700); } },
   { t: 'Jump the bot replay to the WETO incident', k: 'demo', run: () => { go('parity')(); setTimeout(() => dispatchEvent(new CustomEvent('mission:incident')), 700); } },
   { t: 'python -m live_bot status', k: 'cli', run: status },
   { t: 'python -m live_bot flatten', k: 'cli', run: () => print('$ python -m live_bot flatten\nNo open positions. Wrote STOP kill-file... to a website.\nNothing was flattened. Nothing was harmed.') },
-  { t: 'Copy email address', k: 'copy', run: async () => { close(); try { await navigator.clipboard.writeText(email); toast('Email address copied'); } catch { toast(email); } } },
+  email && { t: 'Copy email address', k: 'copy', run: async () => { close(); try { await navigator.clipboard.writeText(email); toast('Email address copied'); } catch { toast(email); } } },
   { t: 'Toggle motion', k: 'pref', run: () => { const off = !root.classList.contains('motion-off'); try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch { /* */ } location.reload(); } },
-];
+].filter(Boolean);
 let sel = 0, shown = COMMANDS;
 
 function render() {

@@ -27,7 +27,12 @@ body::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top
 .cnav .nav__links a:hover, .cnav .nav__links a.is-active { opacity: 1; background: none; }
 .cnav .nav__links a.is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .cnav__go { border-color: currentColor; }
-.cnav__back { color: inherit; opacity: 0.8; text-decoration: none; font: 500 13.5px/1 var(--f-sans); }
+.cnav__site { display: flex; gap: 16px; }
+.cnav__site a { padding: 10px 0; color: inherit; opacity: 0.8; text-decoration: none; font: 500 13.5px/1 var(--f-sans); }
+.cnav__site a:hover { opacity: 1; }
+/* everything on one line on the narrowest phones */
+@media (max-width: 374px) { .cnav { gap: 14px; } .cnav__site { gap: 12px; } }
+@media (max-width: 340px) { .cnav { gap: 12px; } .cnav__go { padding-inline: 10px; } .cnav__go svg { display: none; } }
 
 /* ------------------------------------------------------------------ the film */
 /* the opening lasts --lead scenes, then come the seven of the tour. At the end the dark lifts off the pane, with round
@@ -94,6 +99,7 @@ body::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top
 
 .cfoot { padding: 34px var(--side) 56px; border-top: 1px solid var(--rule); }
 .cfoot p { margin: 0 0 6px; font-size: 15px; color: var(--type-2); }
+.cfoot a { color: inherit; text-underline-offset: 3px; }
 .cfoot p + p { max-width: 90ch; font-size: 13px; color: var(--type-3); }
 .film :focus-visible { outline-color: #fff; }
 .cnav :focus-visible { outline-color: currentColor; }

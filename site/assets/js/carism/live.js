@@ -1,3 +1,5 @@
+import { fromUpwork } from '../upwork.js';
+
 // The client's real site, inside this page. It loads only when asked for: a page that quietly
 // pulls in someone else's app would be slow, and the app may be asleep. A new tab always works.
 export const LIVE = 'https://carism.streamlit.app';
@@ -22,26 +24,15 @@ export function liveFrame(root) {
   return { start };
 }
 
-/** Visitors who came from elsewhere on this site get a way back; nobody else needs one. */
-export function backLink(nav) {
-  try { if (new URL(document.referrer).origin !== location.origin) return; } catch { return; }
-  const a = document.createElement('a');
-  a.className = 'cnav__back';
-  a.href = new URL(document.referrer).pathname === '/' ? '/#carism' : '/work/#carism';
-  a.textContent = '← Back';
-  nav.querySelector('.nav__mark, .a-mark').after(a);
-}
-
 /**
- * The email links at the end. A link that ends in ?ref=upwork shows the same page without them:
- * Upwork asks people not to share contact details before a contract starts. The address is only
- * ever added here, so that page doesn't hold it anywhere. Without this script the button goes to
- * the home page's contact section instead.
+ * The email links at the end. People from Upwork see the page without them (see upwork.js). The
+ * address is only ever added here, so their page doesn't hold it anywhere. Without this script the
+ * button goes to the home page's contact section instead.
  */
 const EMAIL = 'daniel.collison.dc@gmail.com';
 export function contact(root) {
   const mail = root.querySelector('[data-mail]');
-  if (new URLSearchParams(location.search).get('ref') === 'upwork') {
+  if (fromUpwork) {
     mail.remove();
     root.querySelector('[data-ask]').textContent = 'Just send me a message on Upwork.';
     return;

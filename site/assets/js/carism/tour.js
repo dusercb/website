@@ -2,7 +2,7 @@
 // of the tour. One browser window runs through all of it, so nothing ever cuts.
 import { $, $$, clamp, easeInOut, lerp, loop, onResize, reducedMotion, watch } from '../util.js';
 import { createFilm, TOUR } from './film.js';
-import { backLink, contact, liveFrame } from './live.js';
+import { contact, liveFrame } from './live.js';
 
 export const DEPTH = 1800; // the perspective the window is seen in
 
@@ -31,7 +31,6 @@ export function outline({ w, h }, pose) {
 export function startTour(opening) {
   const nav = $('#nav'), film = $('#opening'), stage = $('#stage'), set = $('#set'), rig = $('#rig'), open = $('#open'), light = $('#light'), words = $$('#words article');
   const sections = $$('[data-theme]'), links = $$('[data-nav]');
-  backLink(nav);
   liveFrame($('#live'));
   contact($('#contact'));
   const lead = parseFloat(getComputedStyle(film).getPropertyValue('--lead')), length = lead + TOUR.length;

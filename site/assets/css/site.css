@@ -579,6 +579,7 @@ em { font-style: italic; }
 .contact { padding-block: clamp(100px, 13vw, 200px) clamp(70px, 9vw, 120px); }
 .contact__title { margin: 0 0 clamp(40px, 5vw, 70px); max-width: 15ch; font: 780 clamp(46px, 7.6vw, 128px)/0.88 var(--f-display); font-stretch: 112%; letter-spacing: -0.03em; text-transform: uppercase; }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
+.contact .ask { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.35; }
 .contact__links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .contact__links a, .contact__links button {
   width: 100%; display: flex; align-items: center; gap: 14px; padding: 22px 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer;

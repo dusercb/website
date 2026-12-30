@@ -171,6 +171,7 @@ h1, h2, h3 { font-weight: 400; }
 .a-contact__email { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; margin: 14px 0 0; font: 500 14px/1.4 var(--f-mono); color: rgba(244, 239, 231, 0.85); overflow-wrap: anywhere; }
 .a-contact__email button { padding: 6px 10px; border: 1px solid rgba(244, 239, 231, 0.28); border-radius: 8px; background: none; color: var(--paper); font: 500 12px/1 var(--f-mono); cursor: pointer; }
 .a-contact__email button:hover { border-color: rgba(244, 239, 231, 0.7); }
+.a-contact .ask { width: 100%; margin: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; }
 .a-contact__where { width: 100%; margin: 4px 0 0; font-size: 14.5px; color: rgba(244, 239, 231, 0.62); }
 .a-contact :focus-visible { outline-color: #ff8a52; }
 
