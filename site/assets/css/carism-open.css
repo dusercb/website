@@ -1,0 +1,51 @@
+/* ==========================================================================
+   The opening: the site itself, tilted back in front of its name, with the bars
+   of its spending chart standing up off the page.
+   ========================================================================== */
+.open__name { position: absolute; z-index: 1; left: var(--side); right: var(--side); top: calc(var(--nav-h) + clamp(6px, 2.4vh, 30px)); margin: 0; container-type: inline-size; color: #fff; will-change: transform; }
+.open__name span { display: block; overflow: hidden; margin-left: -0.012em; padding: 0.02em 0 0.03em; font: 860 min(19.72cqw, 38vh)/0.8 var(--f-display); font-stretch: 125%; letter-spacing: -0.03em; white-space: nowrap; }
+.open__name i { display: inline-block; font-style: normal; animation: rise 1s var(--ease) both; }
+.open__name i:nth-child(2) { animation-delay: 0.05s; } .open__name i:nth-child(3) { animation-delay: 0.1s; } .open__name i:nth-child(4) { animation-delay: 0.15s; } .open__name i:nth-child(5) { animation-delay: 0.2s; } .open__name i:nth-child(6) { animation-delay: 0.25s; }
+@keyframes rise { from { transform: translateY(104%); } }
+.open__say { position: absolute; z-index: 4; left: var(--side); bottom: clamp(18px, 9vh - 26px, 72px); width: min(430px, 30vw); will-change: transform, opacity; }
+.open__say .kicker { margin: 0 0 clamp(8px, 2vh, 18px); line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
+.open__say .kicker i { display: none; font-style: normal; }
+.open__ask { margin: 0 0 clamp(8px, 1.8vh, 16px); font: 400 italic clamp(22px, min(2.75vw, 5.4vh), 48px)/1.04 var(--f-serif); letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
+.open__how { margin: 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; color: rgba(255, 255, 255, 0.86); text-wrap: pretty; }
+.open__go { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(12px, 2.7vh, 24px) 0 0; }
+.open__tour { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+
+/* the page with its chart standing up */
+.film__bare { position: absolute; left: 0; top: 0; z-index: 3; max-width: none; height: auto; transform-origin: 0 0; }
+.pop { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
+.pop i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
+.tower__front { background-repeat: no-repeat; }
+.tower__side::after, .tower__front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 6, 24, 0.34), rgba(10, 6, 24, 0) 55%); }
+.tower__front::after { opacity: var(--lit, 0); background: linear-gradient(0deg, rgba(10, 6, 24, 0.16), rgba(255, 255, 255, 0.10)); }
+.tower__hole { background: #e9e8ee; box-shadow: inset 0 3px 8px rgba(20, 16, 30, 0.16); }
+.tower__shade { z-index: 1; background: linear-gradient(0deg, rgba(20, 16, 40, 0.42), rgba(20, 16, 40, 0)); filter: blur(5px); }
+
+/* the words first, then the model in whatever room is left under them */
+@media (max-width: 900px) and (orientation: portrait) {
+  .open__say { top: calc(var(--nav-h) + clamp(6px, 2.4vh, 30px) + 17.4vw); bottom: auto; right: var(--side); width: auto; }
+  .open__say .kicker { margin-bottom: 12px; }
+  .open__ask { max-width: 15em; margin-bottom: 12px; font-size: clamp(27px, 8vw, 54px); }
+  .open__how { max-width: 44ch; font-size: clamp(16px, 2.3vw, 19px); }
+  .open__go { margin-top: 18px; }
+}
+/* both buttons on one line on any common phone */
+@media (max-width: 401px) { .open__go { gap: 8px; } .open__go .btn { gap: 7px; padding-inline: max(12px, 11px + (100vw - 360px) * 0.2); } }
+/* a phone on its side */
+@media (max-height: 520px) and (orientation: landscape) {
+  .open__name span { font-size: min(19.72cqw, 27vh); }
+  .open__say { width: 46vw; }
+  .open__say .kicker { margin-bottom: 6px; font-size: 11px; line-height: 1.5; }
+  .open__say .kicker i { display: inline; }
+  .open__say .kicker br { display: none; }
+  .open__how { max-width: 35ch; font-size: 14.5px; line-height: 1.4; }
+  .open__go { gap: 8px; }
+  .open__go .btn { height: 36px; padding-inline: 14px; font-size: 13px; }
+}
+@media (max-height: 385px) and (orientation: landscape) { .open__say .kicker { display: none; } }
+html:not(.js) .open__name { position: static; }
+html:not(.js) .open__say { position: static; width: min(560px, 100%); margin-top: 34px; }
