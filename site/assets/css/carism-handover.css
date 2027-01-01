@@ -6,11 +6,12 @@
 .handover h2, .panel h3 { font-family: var(--f-display); text-transform: uppercase; }
 .handover__head { position: absolute; z-index: 2; left: var(--side); right: var(--side); top: calc(var(--nav-h) + clamp(14px, 3.4vh, 40px)); pointer-events: none; container-type: inline-size; }
 .handover h2 { margin: 0; font-weight: 840; font-size: 8.35cqw; line-height: 0.86; font-stretch: 112%; letter-spacing: -0.03em; white-space: nowrap; }
-.handover__head p { margin: clamp(8px, 1.6vh, 16px) 0 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: var(--type-2); text-wrap: balance; }
+.handover__head p { margin: clamp(3px, 0.7vh, 7px) 0 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: var(--type-2); text-wrap: balance; }
+.handover__head .handover__ask { margin-top: clamp(10px, 2vh, 20px); font-size: clamp(21px, 2vw, 34px); line-height: 1.3; font-weight: 600; letter-spacing: -0.012em; color: var(--type); } /* what the client asked for, which the panels answer */
 .panels { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 640px; max-height: 1100px; margin: 0; padding: 0 calc(var(--side) - clamp(14px, 1.6vw, 26px)); list-style: none; }
-/* the drawings get the room between the line above them and the words below, and sit in the middle of it: in a low, wide window that
-   is less than usual. --above is where the line ends, --below is how tall the words are, and --foot is the space under them */
-.panels { --above: calc(var(--nav-h) + clamp(14px, 3.4vh, 40px) + (100vw - 2 * var(--side)) * 0.0718 + clamp(8px, 1.6vh, 16px) + clamp(17px, 1.35vw, 21px) * 1.45); --foot: clamp(16px, 11vh - 50px, 60px); --below: calc(var(--foot) + clamp(22px, 2.05vw, 36px) * 1.88 + 10px + clamp(15px, 1.12vw, 18px) * 4.35); }
+/* the drawings get the room between the lines above them and the words below, and sit in the middle of it: in a low, wide window that
+   is less than usual. --above is where those lines end, --below is how tall the words are, and --foot is the space under them */
+.panels { --above: calc(var(--nav-h) + clamp(14px, 3.4vh, 40px) + (100vw - 2 * var(--side)) * 0.0718 + clamp(10px, 2vh, 20px) + clamp(21px, 2vw, 34px) * 1.3 + clamp(3px, 0.7vh, 7px) + clamp(17px, 1.35vw, 21px) * 1.45); --foot: clamp(16px, 11vh - 50px, 60px); --below: calc(var(--foot) + clamp(22px, 2.05vw, 36px) * 1.88 + 10px + clamp(15px, 1.12vw, 18px) * 4.35); }
 .panel { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s var(--ease), opacity 0.4s; }
 @media (hover: hover) { .panel:hover { flex-grow: 1.3; } .panels:hover .panel:not(:hover) { opacity: 0.45; } }
 .panel__set { position: absolute; left: 0; right: 0; top: calc(var(--above) + 14px); bottom: calc(var(--below) + 14px); }
@@ -34,8 +35,9 @@
 .sheet .is-lit { color: rgb(var(--mark)); }
 .sheet b { font: 500 clamp(12.5px, 2.05cqw, 17px)/1 var(--f-mono); letter-spacing: 0; color: rgb(var(--mark) / 0.62); transition: color 0.35s; }
 
-.sheet--numbers li { grid-template-columns: max(48px, 15cqw) clamp(92px, 21cqw, 170px) 1fr; color: rgb(var(--mark) / 0.86); }
-.sheet--numbers span { justify-self: start; min-width: 3.6em; margin-left: -0.45em; padding: 0.24em 0.45em; border-radius: 7px; font-size: 1.1em; font-variant-numeric: tabular-nums; }
+.sheet--numbers li { grid-template-columns: clamp(92px, 31cqw, 190px) 1fr; align-content: center; gap: 7px 0; color: rgb(var(--mark) / 0.86); }
+.sheet--numbers b { grid-column: 1 / -1; font-family: var(--f-sans); }
+.sheet--numbers span { justify-self: start; min-width: 3.6em; margin-left: -0.35em; padding: 0.2em 0.35em; border-radius: 7px; font-size: 1.3em; font-variant-numeric: tabular-nums; }
 .sheet--numbers i { height: clamp(5px, 1cqw, 8px); border-radius: 8px; background: rgb(var(--mark) / 0.22); }
 .sheet--numbers .is-lit span { box-shadow: 0 0 0 2px var(--lit); }
 .sheet--numbers .is-lit i { background: var(--lit); }
@@ -45,10 +47,11 @@
 .sheet--guides .is-lit b { color: var(--lit-text); }
 
 .sheet--checks li { grid-template-columns: clamp(44px, 10.5cqw, 86px) 1fr; font-size: clamp(19px, 4.1cqw, 36px); }
-.sheet--checks i { display: grid; place-items: center; width: clamp(28px, 5.8cqw, 48px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--mark) / 0.36); transition: background 0.25s, box-shadow 0.25s; }
-.sheet--checks svg { width: 58%; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s 0.06s; }
-.sheet--checks .is-lit i { background: var(--lit); box-shadow: none; }
-.sheet--checks .is-lit svg { stroke-dashoffset: 0; }
+.sheet--steps li { grid-template-columns: clamp(38px, 9cqw, 74px) 1fr; }
+:is(.sheet--checks, .sheet--steps) i { display: grid; place-items: center; width: clamp(28px, 5.8cqw, 48px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--mark) / 0.36); transition: background 0.25s, box-shadow 0.25s; }
+:is(.sheet--checks, .sheet--steps) svg { width: 58%; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s 0.06s; }
+:is(.sheet--checks, .sheet--steps) .is-lit i { background: var(--lit); box-shadow: none; }
+:is(.sheet--checks, .sheet--steps) .is-lit svg { stroke-dashoffset: 0; }
 
 /* ------------------------------------------------------------------ smaller screens */
 /* one under another: the thing beside its words, then above them */
@@ -69,4 +72,12 @@
   .panel h3 { font-size: clamp(30px, 9vw, 40px); }
 }
 @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
-@media (scripting: none) { .panels { height: auto; min-height: 0; } .panel { padding: 260px 0 0; } .panel__words { position: static; padding: 0 clamp(18px, 1.9vw, 30px) 40px; } }
+/* without scripts there are no drawings to make room for: the words follow the lines */
+@media (scripting: none) {
+  .panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px clamp(20px, 3vw, 48px); height: auto; min-height: 0; max-height: none; padding: clamp(28px, 4vw, 60px) var(--side) 0; }
+  .panel { height: auto; padding: 0; }
+  .panel__words { position: static; transform: none; width: auto; }
+}
+@media (scripting: none) and (min-width: 901px) { .handover__head { position: relative; left: 0; right: 0; top: 0; margin-inline: var(--side); padding-top: calc(var(--nav-h) + clamp(14px, 3.4vh, 40px)); } }
+@media (scripting: none) and (max-width: 900px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (scripting: none) and (max-width: 640px) { .panels { grid-template-columns: minmax(0, 1fr); } }

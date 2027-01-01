@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work · Daniel Collison</title>
-<meta name="description" content="Freelance software developer. A computer-vision pipeline, a tick-accurate backtester, a live trading bot held to decision parity, a client's social care model turned into a website policy makers can use, and an on-device makeup and retouching app, each shown with its own real data.">
+<meta name="description" content="Freelance software developer. A computer-vision pipeline, a tick-accurate backtester, a live trading bot held to decision parity, an investment simulation built on a client's real-world data and used in a lecture at the UK Parliament, and an on-device makeup and retouching app, each shown with its own real data.">
 <meta name="theme-color" content="#07080a">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://danielcollison.dev/work/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielcollison.dev/work/">
 <meta property="og:title" content="Work · Daniel Collison">
-<meta property="og:description" content="Software people can trust: trading systems that show their working, a policy model checked value by value against the original, and a portrait studio that runs on your phone's GPU.">
+<meta property="og:description" content="Software people can trust: trading systems that show their working, an investment simulation used in a lecture at the UK Parliament, and a portrait studio that runs on your phone's GPU.">
 <meta property="og:image" content="https://danielcollison.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/site.css?v=2">
 <link rel="stylesheet" href="/assets/css/carism-film.css">
 <link rel="stylesheet" href="/assets/css/carism-reel.css">
+<link rel="stylesheet" href="/assets/css/carism-hall.css">
 <link rel="stylesheet" href="/assets/css/carism-work.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Daniel Collison","jobTitle":"Freelance Software Developer","url":"https://danielcollison.dev/","sameAs":["https://www.linkedin.com/in/daniel-collison-0a0483451/","https://github.com/dusercb"]}
@@ -389,43 +390,31 @@
       <div>
         <p class="kicker client__kicker">Client project · 2026</p>
         <h2 class="phead__title" id="carismTitle" data-decode>CARISM</h2>
-        <p class="phead__sub">A research model of social care, now a website policy makers can use.</p>
+        <p class="phead__sub">An interactive investment simulation, built on a client's real-&NoBreak;world data.</p>
       </div>
       <ul class="phead__meta">
         <li><span>For</span>A university research scientist, UK</li>
+        <li><span>Used in</span>A lecture at the UK Parliament</li>
         <li><span>Built with</span>Python · Streamlit · Plotly · pandas · Docker</li>
       </ul>
     </header>
 
-    <p class="demo__cap"><span class="fig">FIG. 4.1</span> A tour of the real site, in seven scenes.</p>
-    <figure class="reel">
+    <p class="demo__cap"><span class="fig">FIG. 4.1</span> The real site in use. The workbook and the lecture room are drawings.</p>
+    <figure class="reel" data-scenes="excel reform rules back compare ahead take parliament">
       <div class="reel__words">
-        <p class="reel__n" data-n>1 / 7</p>
-        <p class="reel__say" data-say>Start with a question.</p>
+        <p class="reel__n" data-n>1 / 8</p>
+        <p class="reel__say" data-say>Try out a reform.</p>
+        <p class="reel__note" data-note>See what it could cost, who would pay and what would come back, for any year to 2040.</p>
         <div class="reel__bar">
           <button class="reel__pause" type="button" data-pause aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button>
-          <div class="reel__shots" role="group" aria-label="Scenes">
-            <button type="button" aria-label="Start with a question" aria-current="true"><i></i></button>
-            <button type="button" aria-label="Pick a reform"><i></i></button>
-            <button type="button" aria-label="Change the rules"><i></i></button>
-            <button type="button" aria-label="See the cost"><i></i></button>
-            <button type="button" aria-label="Set them side by side"><i></i></button>
-            <button type="button" aria-label="Day or night"><i></i></button>
-            <button type="button" aria-label="Take it with you"><i></i></button>
-          </div>
+          <div class="reel__shots" role="group" aria-label="Scenes"></div>
         </div>
       </div>
       <div class="reel__set">
         <div class="film__browser">
           <div class="film__bar"><i></i><i></i><i></i><span>carism.streamlit.app</span></div>
           <div class="film__screen">
-            <img data-shot src="/assets/img/carism/home.webp" width="1632" height="1020" alt="The home page of the CARISM site." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/cards.webp" width="1632" height="1020" alt="Four ready-made scenarios as cards." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/explore-c.webp" width="1632" height="1020" alt="The policy choices beside the headline figures." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/spending.webp" width="1632" height="1020" alt="A stacked bar chart of public spending on care." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/compare-charts.webp" width="1632" height="1020" alt="Two charts comparing scenarios A, B and C." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/compare-dark.webp" width="1632" height="1020" alt="The same charts in the dark theme." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/table.webp" width="1632" height="1020" alt="Tables with buttons to download them as Excel files." loading="lazy" decoding="async">
+            <img class="film__still" src="/assets/img/carism/film/explore.webp" width="2720" height="1700" alt="The CARISM site in use: the policy choices down the side, and a chart of public spending on care beside them." loading="lazy" decoding="async">
             <b class="film__ring" data-ring aria-hidden="true"></b>
             <svg class="film__cursor" data-cursor viewBox="0 0 24 30" aria-hidden="true"><path d="M2 1.5v22l5.6-5.2 3.7 8.9 4.6-1.9-3.7-8.7h7.7z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
           </div>
@@ -434,10 +423,10 @@
     </figure>
 
     <div class="client__more prose">
-      <p class="lead">A research scientist had built this model in an Excel workbook. It could price a reform of adult social care, if you knew which cells to change.</p>
+      <p class="lead">A research scientist had a model of social care in an Excel workbook. To try out a reform, you had to know which cells to change.</p>
       <div>
-        <p>I rebuilt it in Python, one formula at a time, and put a website on top. Policy makers choose who pays, what care workers earn and how many people take up help, and see the result for any year from 2025 to 2040.</p>
-        <p>To check it, I compared 90,835 of its results with Excel's own, and the two agree.</p>
+        <p>I turned it into an interactive simulation that runs on the client's real-&NoBreak;world data and follows the analytical frameworks the client specified. You choose who pays, what care workers earn and how many people take up help, and see what that could cost, and what would come back in jobs and tax, for any year to 2040.</p>
+        <p>The client also asked to be able to maintain it on their own, so it came with comprehensive documentation, tutorials and maintainable project files. It was later used in a lecture at the UK Parliament, and public officials and policy makers still use it.</p>
         <p class="client__go">
           <a class="btn btn--hot" href="/carism/">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
           <a class="btn" href="https://carism.streamlit.app" target="_blank" rel="noopener">Open the live site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg></a>

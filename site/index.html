@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/css/about.css">
 <link rel="stylesheet" href="/assets/css/carism-film.css">
 <link rel="stylesheet" href="/assets/css/carism-reel.css">
+<link rel="stylesheet" href="/assets/css/carism-hall.css">
 <link rel="stylesheet" href="/assets/css/carism-home.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -53,11 +54,11 @@
   <div class="a-hero__grid">
     <div class="a-hero__text">
       <p class="a-hero__lede reveal" style="--d: 2">I'm a software developer, finishing a degree in Computing &amp; IT. I care about the parts of software that are easy to skip: data you can trust, systems that keep running when nobody's watching, and code the next person can pick up without needing me in the room.</p>
-      <p class="reveal" style="--d: 3">My latest client project is <a href="#carism">CARISM</a>, a university research model turned from an Excel workbook into a website that policy makers can use. Before that I was an Engineering Technician, looking after business databases and sorting out IT problems for colleagues. The systems I build in my own time are on my <a href="/work/">work page</a>, each shown with its own data.</p>
+      <p class="reveal" style="--d: 3">My latest client project is <a href="#carism">CARISM</a>, an interactive investment simulation built on a client's real-&NoBreak;world data and used in a lecture at the UK Parliament. Before that I was an Engineering Technician, looking after business databases and sorting out IT problems for colleagues. The systems I build in my own time are on my <a href="/work/">work page</a>, each shown with its own data.</p>
       <div class="a-hero__cta reveal" style="--d: 4"><a class="btn btn--ink" href="/work/">See my work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn--outline" href="#contact">Get in touch</a></div>
     </div>
     <dl class="facts reveal" style="--d: 5">
-      <div><dt>Latest client project</dt><dd><a href="/carism/">CARISM</a>, a policy model for social care in England</dd></div>
+      <div><dt>Latest client project</dt><dd><a href="/carism/">CARISM</a>, an investment simulation used in a lecture at the UK Parliament</dd></div>
       <div><dt>Before that</dt><dd>Engineering Technician at Compli Group</dd></div>
       <div><dt>Degree</dt><dd>BSc (Hons) Computing &amp; IT, First Class Honours (confirmed), graduating 2027</dd></div>
       <div><dt>Based</dt><dd>Poole, Dorset, and open to remote work</dd></div>
@@ -71,36 +72,23 @@
   <div class="wrap">
     <div class="a-section__head reveal">
       <h2 id="carismTitle">Latest client work</h2>
-      <p class="a-section__intro"><b>CARISM</b> lets policy makers see what a reform of social care in England might cost. I turned it from a research scientist's Excel workbook into a website.</p>
+      <p class="a-section__intro"><b>CARISM</b> is an interactive investment simulation. It uses a client's real-&NoBreak;world data to model what decisions about public spending on social care could mean in the long term.</p>
     </div>
-    <figure class="reel reveal">
+    <figure class="reel reveal" data-scenes="excel reform rules back compare ahead take parliament">
       <div class="reel__words">
-        <p class="reel__n" data-n>1 / 7</p>
-        <p class="reel__say" data-say>Start with a question.</p>
+        <p class="reel__n" data-n>1 / 8</p>
+        <p class="reel__say" data-say>Try out a reform.</p>
+        <p class="reel__note" data-note>See what it could cost, who would pay and what would come back, for any year to 2040.</p>
         <div class="reel__bar">
           <button class="reel__pause" type="button" data-pause aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button>
-          <div class="reel__shots" role="group" aria-label="Scenes">
-            <button type="button" aria-label="Start with a question" aria-current="true"><i></i></button>
-            <button type="button" aria-label="Pick a reform"><i></i></button>
-            <button type="button" aria-label="Change the rules"><i></i></button>
-            <button type="button" aria-label="See the cost"><i></i></button>
-            <button type="button" aria-label="Set them side by side"><i></i></button>
-            <button type="button" aria-label="Day or night"><i></i></button>
-            <button type="button" aria-label="Take it with you"><i></i></button>
-          </div>
+          <div class="reel__shots" role="group" aria-label="Scenes"></div>
         </div>
       </div>
       <div class="reel__set">
         <div class="film__browser">
           <div class="film__bar"><i></i><i></i><i></i><span>carism.streamlit.app</span></div>
           <div class="film__screen">
-            <img data-shot src="/assets/img/carism/home.webp" width="1632" height="1020" alt="The home page of the CARISM site." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/cards.webp" width="1632" height="1020" alt="Four ready-made scenarios as cards." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/explore-c.webp" width="1632" height="1020" alt="The policy choices beside the headline figures." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/spending.webp" width="1632" height="1020" alt="A stacked bar chart of public spending on care." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/compare-charts.webp" width="1632" height="1020" alt="Two charts comparing scenarios A, B and C." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/compare-dark.webp" width="1632" height="1020" alt="The same charts in the dark theme." loading="lazy" decoding="async">
-            <img data-shot src="/assets/img/carism/table.webp" width="1632" height="1020" alt="Tables with buttons to download them as Excel files." loading="lazy" decoding="async">
+            <img class="film__still" src="/assets/img/carism/film/explore.webp" width="2720" height="1700" alt="The CARISM site in use: the policy choices down the side, and a chart of public spending on care beside them." loading="lazy" decoding="async">
             <b class="film__ring" data-ring aria-hidden="true"></b>
             <svg class="film__cursor" data-cursor viewBox="0 0 24 30" aria-hidden="true"><path d="M2 1.5v22l5.6-5.2 3.7 8.9 4.6-1.9-3.7-8.7h7.7z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
           </div>
@@ -108,7 +96,7 @@
       </div>
     </figure>
     <div class="client__foot">
-      <p>I checked its results against the original workbook, then handed it over with automated tests and written guides.</p>
+      <p>The client asked for a project they could maintain on their own, so it came with documentation, tutorials and easy-to-follow&nbsp;files.</p>
       <p class="client__go">
         <a class="btn btn--ink" href="/carism/">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
         <a class="btn btn--outline" href="https://carism.streamlit.app" target="_blank" rel="noopener">Open the live site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg></a>
@@ -239,7 +227,7 @@
       <li class="reveal">
         <p class="xp__when">2026 – now</p>
         <div><h3>Freelance Software Developer</h3><p class="xp__org">Self-employed</p></div>
-        <div class="xp__body"><p>Client work, from the first conversation to the handover. My latest project, <a href="/carism/">CARISM</a>, turned a university research model of adult social care from an Excel workbook into a website policy makers can use, checked against the original value by value, and handed over with tests, documentation and a guide to hosting it.</p></div>
+        <div class="xp__body"><p>Client work, from the first conversation to the handover. My latest project, <a href="/carism/">CARISM</a>, turned a client's Excel model into an interactive investment simulation, following the analytical frameworks the client specified. The client also asked to be able to maintain it on their own, so it came with documentation, tutorials and maintainable project files. It was later used in a lecture at the UK Parliament, and public officials and policy makers still use it.</p></div>
       </li>
       <li class="reveal">
         <p class="xp__when">2025 – now</p>
@@ -265,7 +253,7 @@
     <ul class="built">
       <li class="reveal">
         <h3>CARISM</h3>
-        <div class="built__body"><p>Client work. An interactive website that lets policy makers try out reforms of adult social care in England, and see the cost, the jobs and the tax that comes back.</p><ul class="tags"><li>Python</li><li>Streamlit</li><li>Plotly</li><li>pandas</li><li>Docker</li><li>pytest</li></ul></div>
+        <div class="built__body"><p>Client work. An interactive investment simulation, built on a client's real-&NoBreak;world data, that models the long-&NoBreak;term effects of public spending on adult social care in England.</p><ul class="tags"><li>Python</li><li>Streamlit</li><li>Plotly</li><li>pandas</li><li>Docker</li><li>pytest</li></ul></div>
         <p class="built__links"><a href="/carism/">Case study</a><a href="https://carism.streamlit.app" target="_blank" rel="noopener">Live site ↗</a></p>
       </li>
       <li class="reveal">

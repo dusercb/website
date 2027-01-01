@@ -39,13 +39,13 @@
 @media (max-height: 520px) and (orientation: landscape) {
   .open__name span { font-size: min(19.72cqw, 27vh); }
   .open__say { width: 46vw; }
-  .open__say .kicker { margin-bottom: 6px; font-size: 11px; line-height: 1.5; }
+  .open__say .kicker { margin-bottom: 6px; font-size: 11px; line-height: 1.5; white-space: nowrap; }
   .open__say .kicker i { display: inline; }
   .open__say .kicker br { display: none; }
   .open__how { max-width: 35ch; font-size: 14.5px; line-height: 1.4; }
-  .open__go { gap: 8px; }
+  .open__go { flex-wrap: nowrap; gap: 8px; }
   .open__go .btn { height: 36px; padding-inline: 14px; font-size: 13px; }
 }
-@media (max-height: 385px) and (orientation: landscape) { .open__say .kicker { display: none; } }
+@media (max-height: 385px) and (orientation: landscape) { .open__name span { font-size: min(19.72cqw, 22vh); } .open__say .kicker { display: none; } .open__how { max-width: 30ch; font-size: 13.5px; } }
 html:not(.js) .open__name { position: static; }
 html:not(.js) .open__say { position: static; width: min(560px, 100%); margin-top: 34px; }

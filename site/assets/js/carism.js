@@ -3,6 +3,8 @@
 // the tour. The bars are cut from the real screenshot, so they fold back exactly into place.
 import { $, clamp, easeInOut, lerp, reducedMotion } from './util.js';
 import { handover } from './carism/handover.js';
+import { hall } from './carism/hall.js';
+import { scenes } from './carism/scenes.js';
 import { land, outline, startTour } from './carism/tour.js';
 
 const PAGE = { w: 1632, h: 1020 }, FLOOR = 832; // the screenshot, and the chart's zero line in it
@@ -80,6 +82,7 @@ let arrive = reducedMotion() || scrollY > innerHeight * 0.3 ? 9 : 0, then = 0, r
 const show = () => { rig.style.visibility = ''; };
 rig.style.visibility = 'hidden';
 
+const room = hall($('#stage'), $('#words'));
 const tour = startTour({
   resize,
   pose(k) {
@@ -113,7 +116,8 @@ const tour = startTour({
     name.style.transform = `translateY(${(-off * 62).toFixed(1)}vh)`;
     say.style.transform = `translateY(${(-off * 34).toFixed(1)}vh)`; say.style.opacity = 1 - clamp((k - 0.1) / 0.3, 0, 1); say.style.pointerEvents = k > 0.3 ? 'none' : '';
   },
-});
+}, scenes('excel reform rules back compare ahead take parliament'), room);
+setTimeout(() => { if (scrollY < innerHeight * 0.4) room.warm(); }, 4000); // while the opening is at rest
 handover();
 document.documentElement.classList.add('is-ready');
 Promise.all([bare.decode(), bars.decode()]).then(() => { ready = true; tour.refresh(); }, () => {}).then(show);

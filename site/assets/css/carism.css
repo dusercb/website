@@ -35,18 +35,19 @@ body::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top
 @media (max-width: 340px) { .cnav { gap: 12px; } .cnav__go { padding-inline: 10px; } .cnav__go svg { display: none; } }
 
 /* ------------------------------------------------------------------ the film */
-/* the opening lasts --lead scenes, then come the seven of the tour. At the end the dark lifts off the pane, with round
-   corners. They have to wait until the opening's colour has gone, or they would show in it */
-.film { --lead: 1.3; --scene: 94vh; position: relative; height: calc((var(--lead) + 7) * var(--scene) + 100vh); background: linear-gradient(var(--black) 0 0) 0 0 / 100% calc(100% - var(--round)) no-repeat; color: #fff; }
-.film__start { position: absolute; top: calc((var(--lead) + 0.34) * var(--scene)); }
-.film__stage { --corner: clamp(0px, calc(var(--round) - var(--wall, 1) * 4000px), var(--round)); position: sticky; top: 0; height: var(--tall); display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); gap: clamp(20px, 3.4vw, 64px); align-items: center; padding: var(--nav-h) var(--side) var(--spare); border-radius: 0 0 var(--corner) var(--corner); overflow: hidden; background: linear-gradient(rgb(var(--blue) / var(--wall, 1)) 0 0), var(--black); }
+/* the opening folds away over --fold of scrolling, and the stage stays for --run more. The tour plays by itself meanwhile, and
+   --strip is the room along the bottom for the names of its scenes. At the end the dark lifts off the pane, with round corners.
+   They have to wait until the opening's colour has gone, or they would show in it */
+.film { --fold: 100vh; --run: 35vh; --strip: 84px; position: relative; height: calc(var(--fold) + var(--run) + 100vh); background: linear-gradient(var(--black) 0 0) 0 0 / 100% calc(100% - var(--round)) no-repeat; color: #fff; }
+.film__start { position: absolute; top: var(--fold); }
+.film__stage { --corner: clamp(0px, calc(var(--round) - var(--wall, 1) * 4000px), var(--round)); position: sticky; top: 0; height: var(--tall); display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); gap: clamp(20px, 3.4vw, 64px); align-items: center; padding: var(--nav-h) var(--side) calc(var(--spare) + var(--strip)); border-radius: 0 0 var(--corner) var(--corner); overflow: hidden; background: linear-gradient(rgb(var(--blue) / var(--wall, 1)) 0 0), var(--black); }
 .film__words { position: relative; z-index: 3; align-self: stretch; color: var(--ink); pointer-events: none; }
 .film__words:focus { outline: none; }
-.film__words article { position: absolute; left: 0; right: 0; bottom: clamp(36px, 9vh, 100px); opacity: 0; transform: translateY(38px); transition: opacity 0.12s, transform 0.6s var(--ease); }
+.film__words article { position: absolute; left: 0; right: 0; bottom: clamp(14px, 4.6vh, 52px); opacity: 0; transform: translateY(38px); transition: opacity 0.12s, transform 0.6s var(--ease); }
 .film__words article.is-past { transform: translateY(-38px); }
 .film__words article.is-on { opacity: 1; transform: none; transition: opacity 0.3s 0.12s, transform 0.6s 0.08s var(--ease); } /* the last one has left before the next arrives */
-.film h2 { margin: 0 0 20px; font-weight: 820; font-size: clamp(38px, 5.5vw, 108px); line-height: 0.86; font-stretch: 108%; text-wrap: balance; }
-.film article p { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: rgba(235, 231, 220, 0.86); }
+.film h2 { margin: 0 0 20px; font-weight: 820; font-size: clamp(36px, 4.7vw, 98px); line-height: 0.86; font-stretch: 108%; text-wrap: balance; } /* its longest words stay clear of the window */
+.film article p { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: rgba(235, 231, 220, 0.86); text-wrap: balance; }
 .film article .film__n { margin-bottom: 16px; font: 500 12.5px/1 var(--f-mono); color: rgba(235, 231, 220, 0.72); }
 /* the opening's parts sit in front of and behind the window, so it has no layer of its own */
 .open { position: absolute; inset: 0 0 var(--spare); }
@@ -57,7 +58,32 @@ body::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top
 /* the window waits for the script to put it in its place; if that never comes, it shows itself */
 @media (prefers-reduced-motion: no-preference) { .js:not(.is-ready) .film__rig { animation: wait 4s; } }
 @keyframes wait { from, 99.9% { visibility: hidden; } }
-.film__screen { max-height: calc(100svh - var(--nav-h) - 100px); }
+.film__screen { max-height: calc(100svh - var(--nav-h) - var(--strip) - 72px); }
+
+/* the strip along the bottom, with a button to pause and the name of every scene */
+.film__strip { position: absolute; z-index: 5; left: var(--side); right: var(--side); bottom: calc(var(--spare) + clamp(10px, 2.2vh, 22px)); display: flex; align-items: flex-start; gap: clamp(12px, 1.5vw, 24px); opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+.film__strip.is-on { opacity: 1; visibility: visible; }
+.film__play { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -1px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: background 0.2s; }
+.film__play:hover { background: rgba(255, 255, 255, 0.16); }
+.film__play[hidden], .film__play svg { display: none; }
+.film__play svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.film__play .i-play { fill: currentColor; stroke: none; }
+.film__play[data-is="pause"] .i-pause, .film__play[data-is="play"] .i-play, .film__play[data-is="again"] .i-again { display: block; }
+.film__shots { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(6px, 0.9vw, 14px); }
+.film__shots button { min-width: 0; padding: 12px 0 6px; border: 0; background: none; color: rgba(255, 255, 255, 0.68); font: 500 13px/1.3 var(--f-sans); text-align: left; cursor: pointer; transition: color 0.2s; }
+.film__shots i { display: block; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #fff var(--p, 0%), rgba(255, 255, 255, 0.27) var(--p, 0%)); transition: transform 0.2s; }
+.film__shots span { display: block; margin-top: 9px; text-wrap: balance; }
+.film__shots button:hover, .film__shots [aria-current] { color: #fff; }
+.film__shots button:hover i { transform: scaleY(1.9); }
+/* without room for the names, the strip is only its lines: each still says its name to a screen reader */
+@media (max-width: 1000px), (max-height: 520px) and (orientation: landscape) {
+  .film { --strip: 58px; }
+  .film__strip { align-items: center; bottom: calc(var(--spare) + 8px); }
+  .film__play { margin: 0; }
+  .film__shots { gap: 5px; }
+  .film__shots button { padding: 18px 0; }
+  .film__shots span { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 /* ------------------------------------------------------------------ the real thing */
 .real { position: relative; padding: clamp(80px, 10vw, 170px) var(--side) clamp(64px, 8vw, 130px); color: var(--type); }
@@ -124,7 +150,7 @@ body::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top
   .film__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0; align-items: start; padding-top: calc(var(--nav-h) + 6px); }
   .film__set { order: -1; }
   .film__light { top: 52%; width: 240%; aspect-ratio: 0.9; margin: -133% 0 0 -120%; }
-  .film__screen { aspect-ratio: auto; height: min(56svh, 100svh - 350px); min-height: 190px; max-height: none; }
+  .film__screen { aspect-ratio: auto; height: min(56svh, 100svh - 350px - var(--strip)); min-height: 190px; max-height: none; }
   .film__words { width: 100%; height: 100%; }
   .film__words article { top: 24px; bottom: auto; }
   .film h2 { font-size: clamp(34px, 10.4vw, 72px); margin-bottom: 12px; }
@@ -133,18 +159,19 @@ body::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top
 }
 /* a phone on its side */
 @media (max-height: 520px) and (orientation: landscape) {
-  .film__words article { bottom: 24px; }
-  .film h2 { font-size: clamp(27px, 4.6vw, 48px); margin-bottom: 10px; }
+  .film__words article { bottom: 10px; }
+  .film h2 { font-size: clamp(25px, 4.2vw, 44px); margin-bottom: 10px; }
   .film article p { font-size: 15px; }
   .film article .film__n { margin-bottom: 8px; }
-  .film__screen { max-height: calc(100svh - var(--nav-h) - 62px); }
+  .film__screen { max-height: calc(100svh - var(--nav-h) - var(--strip) - 42px); }
 }
 html:not(.js) .cnav { position: absolute; }
 html:not(.js) .film { height: auto; }
 html:not(.js) .film__start { top: auto; }
+html:not(.js) .film__strip { display: none; }
 html:not(.js) .film__stage { position: static; height: auto; display: block; }
 html:not(.js) .film__words article { position: static; opacity: 1; transform: none; margin-bottom: 40px; }
 html:not(.js) .open { position: static; padding: clamp(20px, 5vh, 60px) 0 clamp(50px, 9vh, 110px); }
 html:not(.js) .film__set { max-width: 900px; padding-bottom: 80px; }
 html:not(.js) .live__start { display: none; }
-html:not(.js) .film__screen img { width: 100%; }
+html:not(.js) .film__screen { aspect-ratio: 1632 / 1020; height: auto; min-height: 0; max-height: none; }

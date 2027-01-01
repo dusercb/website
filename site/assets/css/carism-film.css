@@ -1,12 +1,22 @@
 /* ==========================================================================
    The browser window that the film of the real site plays in.
    ========================================================================== */
+/* the figures of the site's own typeface, Source Sans, for the numbers that count up */
+@font-face { font-family: "Film Figures"; src: url(/assets/fonts/film-figures.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Film Figures"; src: url(/assets/fonts/film-figures-bold.woff2) format("woff2"); font-weight: 700; }
+
 .film__browser { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 60px 140px -40px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12); will-change: transform; }
-.film__bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: #17161b; font: 500 12px/1 var(--f-mono); color: rgba(255, 255, 255, 0.66); }
+.film__bar { position: relative; display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: #17161b; font: 500 12px/1 var(--f-mono); color: rgba(255, 255, 255, 0.66); }
 .film__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); }
 .film__bar span { margin-inline: auto; padding-right: 40px; }
-.film__screen { position: relative; width: 100%; aspect-ratio: 1632 / 1020; overflow: hidden; }
-.film__screen img { position: absolute; left: 0; top: 0; max-width: none; height: auto; transform-origin: 0 0; }
-.film__screen img:not(:first-child) { opacity: 0; }
-.film__cursor { position: absolute; left: 0; top: 0; z-index: 4; width: 30px; height: 38px; margin: -2px 0 0 -3px; transform-origin: 3px 2px; transition: opacity 0.25s; opacity: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); }
-.film__ring { position: absolute; left: -30px; top: -30px; z-index: 3; width: 60px; height: 60px; border: 3px solid #e8541c; border-radius: 50%; opacity: 0; }
+.film__screen { position: relative; width: 100%; aspect-ratio: 1632 / 1020; overflow: hidden; background: #fff; }
+/* a page of the site, in its own pixels: film.js moves the camera over it. Its two sheets hold the step before and the step after, and the drawing on top is for what moves between them (ink.js) */
+.film__page { position: absolute; inset: 0; overflow: hidden; background: #fff; box-shadow: 0 -14px 50px rgba(20, 24, 40, 0.28); }
+.film__world { position: absolute; left: 0; top: 0; background: #fff; transform-origin: 0 0; }
+.film__sheet { position: absolute; inset: 0; }
+.film__sheet img { position: absolute; max-width: none; height: auto; }
+.film__ink { position: absolute; left: 0; top: 0; z-index: 3; font-family: "Film Figures", sans-serif; }
+.film__veil { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; pointer-events: none; }
+.film__still { position: absolute; left: 0; top: 0; width: 100%; height: auto; } /* what there is without JavaScript */
+.film__cursor { position: absolute; left: 0; top: 0; z-index: 5; width: 30px; height: 38px; margin: -2px 0 0 -3px; transform-origin: 3px 2px; transition: opacity 0.25s; opacity: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); }
+.film__ring { position: absolute; left: -30px; top: -30px; z-index: 4; width: 60px; height: 60px; border: 3px solid #e8541c; border-radius: 50%; opacity: 0; }

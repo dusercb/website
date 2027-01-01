@@ -19,12 +19,13 @@ function sheet(name, title, note, rows) {
   return { e, lines, run(t) { lines.forEach((li, i) => li.classList.toggle('is-lit', t * lines.length > i + 0.5)); } };
 }
 
-const PAY = [['2025', 12.1], ['2026', 12.6], ['2027', 13.1], ['2028', 13.7], ['2029', 14.2]], EDITED = 2, TO = 14.8;
-const pounds = (v) => `£${v.toFixed(2)}`, reach = (v) => `${((v - 10.4) / 5 * 100).toFixed(1)}%`;
+// what the site has for each level of pay. The first is the legal minimum, which went up in April 2026
+const PAY = [['National Living Wage', 12.21], ['Real Living Wage', 13.72], ['Nordic-level pay', 17.8]], EDITED = 0, TO = 12.71;
+const pounds = (v) => `£${v.toFixed(2)}`, reach = (v) => `${((v - 10) / 8.2 * 100).toFixed(1)}%`;
 
 /** A small file of numbers, one of which gets changed as t runs from 0 to 1. */
 function createNumbers() {
-  const { e, lines } = sheet('numbers', 'Care worker pay, per hour', 'Illustration', PAY.map(([year, v]) => `<b>${year}</b><span>${pounds(v)}</span><i style="width:${reach(v)}"></i>`));
+  const { e, lines } = sheet('numbers', 'Care workers’ pay, an hour', 'Illustration', PAY.map(([name, v]) => `<b>${name}</b><span>${pounds(v)}</span><i style="width:${reach(v)}"></i>`));
   const row = lines[EDITED], cell = row.querySelector('span'), bar = row.querySelector('i'), from = PAY[EDITED][1], text = pounds(TO);
   return {
     e,
@@ -38,11 +39,16 @@ function createNumbers() {
   };
 }
 
+const TICK = '<i><svg viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9" pathLength="1"/></svg></i>';
+
+/** A tutorial, with its steps ticked off one by one. */
+const createTutorial = () => sheet('steps', 'Tutorial', 'Start here', ['Set it up', 'See how it works', 'Find the right file', 'Make a change', 'Check it and save it'].map((step) => TICK + step));
+
 /** The six guides, as a page of contents. */
 const createGuides = () => sheet('guides', 'Guides', '', ['How it works', 'Changing the site', 'Updating the data', 'The calculations', 'Running the checks', 'Hosting it'].map((title, i) => `<b>${i + 1}</b>${title}`));
 
 /** The checks that run on every change. */
-const createChecks = () => sheet('checks', 'On every change', '', ['Same answers as Excel', 'Tidy code', 'Starts up cleanly'].map((check) => `<i><svg viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9" pathLength="1"/></svg></i>${check}`));
+const createChecks = () => sheet('checks', 'On every change', '', ['Same answers as Excel', 'Tidy code', 'Starts up cleanly'].map((check) => TICK + check));
 
 /** The site in a window of its own. */
 function createWindow() {
@@ -54,9 +60,9 @@ function createWindow() {
 
 /** What each panel shows, front to back; how many seconds it plays for; and how far its layers have closed up at t seconds. */
 const SCENES = {
-  numbers: () => ({ layers: [createNumbers()], long: 2.4 }),
+  tutorial: () => ({ layers: [createTutorial()], long: 2.6 }),
   guides: () => ({ layers: [createGuides()], long: 2.2 }),
-  checks: () => ({ layers: [createChecks()], long: 2.1 }),
+  numbers: () => ({ layers: [createNumbers()], long: 2.4 }),
   whole: () => ({ layers: [createWindow(), createNumbers(), createGuides(), createChecks()], long: 2.2, shut: (t) => part(t, 0.9, 1.9) }),
 };
 

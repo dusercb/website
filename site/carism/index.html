@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CARISM, a client project · Daniel Collison</title>
-<meta name="description" content="A freelance client project: a university research model of adult social care in England, turned from an Excel workbook into a website policy makers can use.">
+<meta name="description" content="A freelance client project: an interactive investment simulation for adult social care in England, built on a client's real-world data and used in a lecture at the UK Parliament.">
 <meta name="theme-color" content="#0b0a0d">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://danielcollison.dev/carism/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://danielcollison.dev/carism/">
 <meta property="og:title" content="CARISM, a client project · Daniel Collison">
-<meta property="og:description" content="A research model of adult social care, turned from an Excel workbook into a website policy makers can use.">
+<meta property="og:description" content="An interactive investment simulation, built on a client's real-world data and used in a lecture at the UK Parliament.">
 <meta property="og:image" content="https://danielcollison.dev/og-carism.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,12 +26,20 @@
 <link rel="stylesheet" href="/assets/css/carism-film.css">
 <link rel="stylesheet" href="/assets/css/carism.css">
 <link rel="stylesheet" href="/assets/css/carism-open.css">
+<link rel="stylesheet" href="/assets/css/carism-hall.css">
 <link rel="stylesheet" href="/assets/css/carism-handover.css">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="modulepreload" href="/assets/js/util.js">
 <link rel="modulepreload" href="/assets/js/upwork.js">
 <link rel="modulepreload" href="/assets/js/carism/tour.js">
+<link rel="modulepreload" href="/assets/js/carism/drive.js">
 <link rel="modulepreload" href="/assets/js/carism/film.js">
+<link rel="modulepreload" href="/assets/js/carism/ink.js">
+<link rel="modulepreload" href="/assets/js/carism/charts.js">
+<link rel="modulepreload" href="/assets/js/carism/states.js">
+<link rel="modulepreload" href="/assets/js/carism/scenes.js">
+<link rel="modulepreload" href="/assets/js/carism/player.js">
+<link rel="modulepreload" href="/assets/js/carism/hall.js">
 <link rel="modulepreload" href="/assets/js/carism/live.js">
 <link rel="modulepreload" href="/assets/js/carism/handover.js">
 <script type="application/ld+json">
@@ -63,9 +71,9 @@
     <div class="open" id="open">
       <h1 class="open__name" id="title" aria-label="CARISM"><span aria-hidden="true"><i>C</i><i>A</i><i>R</i><i>I</i><i>S</i><i>M</i></span></h1>
       <div class="open__say">
-        <p class="kicker">Client project · 2026<i> · </i><br>University research, UK</p>
+        <p class="kicker">Client project · 2026<i> · </i><br>Used in a lecture at the UK Parliament</p>
         <p class="open__ask">What would it take to give adults in England the care they need?</p>
-        <p class="open__how">A research scientist had modelled the answer in an Excel workbook. I turned it into a website that policy makers can use.</p>
+        <p class="open__how">An interactive investment simulation. It uses a client's real-&NoBreak;world data to model the long-&NoBreak;term effects of public spending decisions.</p>
         <p class="open__go">
           <a class="btn btn--white" href="https://carism.streamlit.app" target="_blank" rel="noopener">Open the live site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg></a>
           <a class="btn open__tour" href="#film">Take the tour <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
@@ -73,13 +81,14 @@
       </div>
     </div>
     <div class="film__words" id="words" tabindex="-1">
-      <article><p class="film__n">1 / 7</p><h2>Start with a question.</h2><p>No login and nothing to install. The first page says what the model is for and offers four ready-made reforms.</p></article>
-      <article><p class="film__n">2 / 7</p><h2>Pick a reform.</h2><p>Each card says in plain English what changes, what it costs and how many jobs it creates.</p></article>
-      <article><p class="film__n">3 / 7</p><h2>Change the rules.</h2><p>Who pays, what care workers earn, how many people take up help. Every control explains itself.</p></article>
-      <article><p class="film__n">4 / 7</p><h2>See the cost.</h2><p>Every figure updates as you go, for any year from 2025 to 2040.</p></article>
-      <article><p class="film__n">5 / 7</p><h2>Set them side by side.</h2><p>Three scenarios at once, including ones people have saved under their own name.</p></article>
-      <article><p class="film__n">6 / 7</p><h2>Day or night.</h2><p>Two full themes, in colours chosen to work for colour-blind readers.</p></article>
-      <article><p class="film__n">7 / 7</p><h2>Take it with you.</h2><p>Any table downloads as an Excel workbook, with a native chart and the settings behind it.</p></article>
+      <article><p class="film__n">1 / 8</p><h2>Began in Excel.</h2><p>The client’s model was a workbook full of real-&NoBreak;world data. To try out a reform, you had to know which cells to change.</p></article>
+      <article><p class="film__n">2 / 8</p><h2>Choose a reform.</h2><p>Now it takes one choice. Make all care free and pay care workers more, and public spending could go from £23.9 billion to £104.8 billion a year.</p></article>
+      <article><p class="film__n">3 / 8</p><h2>Change the rules.</h2><p>Move a slider, and every figure is worked out again, following the analytical frameworks the client specified.</p></article>
+      <article><p class="film__n">4 / 8</p><h2>See the return.</h2><p>It’s an investment simulation: more care means more jobs and more tax. Of £69.1 billion in extra spending, £44.4 billion would come back.</p></article>
+      <article><p class="film__n">5 / 8</p><h2>Compare reforms.</h2><p>Three at a time, cost and jobs side by side, in pounds or as a share of the economy.</p></article>
+      <article><p class="film__n">6 / 8</p><h2>Look ahead to 2040.</h2><p>The long-&NoBreak;term effects of a decision, year by year. That first reform could cost £116 billion a year by then.</p></article>
+      <article><p class="film__n">7 / 8</p><h2>Take it with you.</h2><p>Any table downloads as an Excel file, with its chart and the settings behind it.</p></article>
+      <article><p class="film__n">8 / 8</p><h2>Used in Parliament.</h2><p>The finished site was used in a lecture at the UK Parliament. Public officials and policy makers still use it.</p></article>
     </div>
     <div class="film__set" id="set">
       <i class="film__light" id="light"></i>
@@ -87,18 +96,16 @@
       <div class="film__browser">
         <div class="film__bar"><i></i><i></i><i></i><span>carism.streamlit.app</span></div>
         <div class="film__screen" id="screen">
-          <img data-shot src="/assets/img/carism/home.webp" width="1632" height="1020" alt="The home page of the CARISM site." decoding="async">
-          <img data-shot src="/assets/img/carism/cards.webp" fetchpriority="low" width="1632" height="1020" alt="Four ready-made scenarios as cards." decoding="async">
-          <img data-shot src="/assets/img/carism/explore-c.webp" fetchpriority="low" width="1632" height="1020" alt="The policy choices beside the headline figures." decoding="async">
-          <img data-shot src="/assets/img/carism/spending.webp" fetchpriority="low" width="1632" height="1020" alt="A stacked bar chart of public spending on care." decoding="async">
-          <img data-shot src="/assets/img/carism/compare-charts.webp" fetchpriority="low" width="1632" height="1020" alt="Two charts comparing scenarios A, B and C." decoding="async">
-          <img data-shot src="/assets/img/carism/compare-dark.webp" fetchpriority="low" width="1632" height="1020" alt="The same charts in the dark theme." decoding="async">
-          <img data-shot src="/assets/img/carism/table.webp" fetchpriority="low" width="1632" height="1020" alt="Tables with buttons to download them as Excel files." decoding="async">
+          <img class="film__still" src="/assets/img/carism/film/explore.webp" width="2720" height="1700" alt="The CARISM site in use: the policy choices down the side, and a chart of public spending on care beside them." decoding="async">
           <b class="film__ring" data-ring aria-hidden="true"></b>
           <svg class="film__cursor" data-cursor viewBox="0 0 24 30" aria-hidden="true"><path d="M2 1.5v22l5.6-5.2 3.7 8.9 4.6-1.9-3.7-8.7h7.7z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
         </div>
       </div>
       </div>
+    </div>
+    <div class="film__strip" id="strip">
+      <button class="film__play" type="button" data-pause data-is="pause" aria-label="Pause the tour"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-again" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 5.2A5.6 5.6 0 1 1 2.4 8.6M3 2v3.4h3.4"/></svg></button>
+      <div class="film__shots" role="group" aria-label="Scenes of the tour"></div>
     </div>
   </div>
 </section>
@@ -107,13 +114,14 @@
 <section class="handover" id="handover" data-theme="dark" aria-labelledby="handoverTitle">
   <div class="handover__head">
     <h2 id="handoverTitle">Built to hand over.</h2>
+    <p class="handover__ask">The client asked for a project they could maintain on their own.</p>
     <p>Ready to run today, and ready to build on tomorrow.</p>
   </div>
   <ol class="panels">
-    <li class="panel" data-panel="numbers"><div class="panel__words"><h3>Update the numbers.</h3><p>They live in simple files, so most updates need no programming.</p></div></li>
-    <li class="panel" data-panel="guides"><div class="panel__words"><h3>Read the guides.</h3><p>Six of them, one for each kind of job.</p></div></li>
-    <li class="panel" data-panel="checks"><div class="panel__words"><h3>Check every change.</h3><p>Tests compare the site with the original workbook, automatically.</p></div></li>
-    <li class="panel" data-panel="whole"><div class="panel__words"><h3>Move it when you like.</h3><p>It's all one piece, ready to run on the university's own servers.</p></div></li>
+    <li class="panel" data-panel="tutorial"><div class="panel__words"><h3>Follow the tutorials.</h3><p>Step by step, for someone who knows Excel and is new to Python.</p></div></li>
+    <li class="panel" data-panel="guides"><div class="panel__words"><h3>Read the guides.</h3><p>Clear documentation, with a guide for each kind of job.</p></div></li>
+    <li class="panel" data-panel="numbers"><div class="panel__words"><h3>Update the data.</h3><p>It lives in simple files, so most updates need no programming.</p></div></li>
+    <li class="panel" data-panel="whole"><div class="panel__words"><h3>Own the project.</h3><p>Every file is the client's, with checks against the original workbook.</p></div></li>
   </ol>
 </section>
 
@@ -145,7 +153,7 @@
 
 <footer class="cfoot">
   <p>Designed and built by <a href="/">Daniel Collison</a>, freelance software developer.</p>
-  <p>Made with Python, Streamlit, Plotly, pandas, openpyxl, pytest, Docker and GitHub Actions. The model, its data and its findings are the client's research, and the code is private. The figures come from the live site, except in the pictures of the handover, which are illustrations. Fonts under the SIL Open Font License.</p>
+  <p>Made with Python, Streamlit, Plotly, pandas, openpyxl, pytest, Docker and GitHub Actions. The model, its data and its findings are the client's research, and the code is private. The figures come from the live site. The spreadsheets, the lecture room and the pictures of the handover are illustrations. Fonts under the SIL Open Font License.</p>
 </footer>
 <script type="module" src="/assets/js/carism.js"></script>
 </body>
