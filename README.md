@@ -12,9 +12,9 @@ my latest client work, what I'm good at, how I work and my background. The
 - **Parity:** the live bot's recorded event log for one session, replayed as mission control, and the
   incident that changed how it settles exits.
 - **CARISM:** a client project, which turned a research scientist's Excel model of adult social care in
-  England into a website that policy makers can use. The page plays a tour of the real site, and the
-  [case study](https://danielcollison.dev/carism/) goes through it in full. Its code is private, so it isn't
-  in this repository.
+  England into an interactive investment simulation, later used in a lecture at the UK Parliament. The page
+  plays a tour of the real site, and the [case study](https://danielcollison.dev/carism/) goes through it in
+  full. Its code is private, so it isn't in this repository.
 - **Lumina:** the face analysis behind the makeup app, and the app itself, running live at
   [danielcollison.dev/lumina](https://danielcollison.dev/lumina/).
 
@@ -27,8 +27,10 @@ Plain HTML, CSS and JavaScript: no framework, no build step, no tracking.
   highs of day in orange. Hovering picks the front-most ridge under the cursor.
 - **The CARISM case study** opens with the client's site tilted back like a model on a table, and the bars of
   one of its charts standing up off the page. It is done with CSS transforms, and the bars are cut from the same
-  picture as the page, so they fold back into place as you scroll. The tour that follows is a camera and a
-  cursor moving over pictures of the real site.
+  picture as the page, so they fold back into place as you scroll. The tour that follows plays by itself: a
+  camera and a cursor move over pictures of the real site, taken step by step in one sitting. What moves between
+  two of them, such as a bar growing or a slider being dragged, is drawn in SVG, and so is the lecture room at
+  the end.
 - **Every other figure** is drawn on canvas from JSON in `site/data/`, which `tools/build_data.py`
   extracts from the projects' own outputs: the bot's session recordings, the backtester's runs and IBKR
   caches, the OCR pipeline's daily results, and Lumina's cached face landmarks.
@@ -64,6 +66,6 @@ tools/
 
 ## Credits
 
-Fonts: Anybody, Instrument Sans, Instrument Serif, JetBrains Mono and Bodoni Moda, under the SIL Open
-Font License. Sample portrait: Joshua McKnight via Wikimedia Commons, CC0. MediaPipe, inside
+Fonts: Anybody, Instrument Sans, Instrument Serif, JetBrains Mono, Bodoni Moda and the figures of Source
+Sans, under the SIL Open Font License. Sample portrait: Joshua McKnight via Wikimedia Commons, CC0. MediaPipe, inside
 `site/lumina/vendor/`: Google, Apache 2.0.
